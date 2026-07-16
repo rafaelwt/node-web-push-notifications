@@ -1,0 +1,4 @@
+.env
+.atl/
+node_modules
+data/

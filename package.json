@@ -1,0 +1,23 @@
+{
+  "name": "node-web-push",
+  "version": "2.0.0",
+  "description": "Web Push notifications demo (Express + web-push + Declarative Web Push)",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dev": "node --watch --env-file=.env src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.3.0",
+  "dependencies": {
+    "express": "^5.2.1",
+    "morgan": "^1.11.0",
+    "web-push": "^3.6.7"
+  }
+}

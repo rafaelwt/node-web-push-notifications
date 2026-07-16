@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Push Demo</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1a1d21;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --border: #e5e7eb;
+      --success: #16a34a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111318;
+        --card: #1b1e24;
+        --text: #e7e9ec;
+        --muted: #9ca3af;
+        --accent: #6366f1;
+        --accent-hover: #818cf8;
+        --border: #2a2e37;
+        --success: #4ade80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: min(28rem, calc(100vw - 2rem));
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+    }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.4rem;
+    }
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .status .dot {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .status.subscribed .dot { background: var(--success); }
+    .status.subscribed { color: var(--success); }
+    button {
+      font: inherit;
+      border: 0;
+      border-radius: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    #subscribe { width: 100%; }
+    form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    input {
+      font: inherit;
+      flex: 1;
+      min-width: 0;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+      border-color: transparent;
+    }
+    .feedback {
+      min-height: 1.2rem;
+      margin: 0.75rem 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .unsubscribe {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .unsubscribe button {
+      background: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 0.25rem 0.5rem;
+      text-decoration: underline;
+    }
+    .unsubscribe button:hover {
+      background: none;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Web Push Demo</h1>
+    <p class="subtitle">Send a push notification to every subscribed browser.</p>
+
+    <p class="status" id="status" aria-live="polite">
+      <span class="dot"></span>
+      <span id="status-text">Not subscribed</span>
+    </p>
+
+    <button id="subscribe" type="button">Enable notifications</button>
+
+    <div id="panel" hidden>
+      <form id="myform">
+        <input type="text" placeholder="Write your message" id="message" autocomplete="off" required>
+        <button type="submit">Send</button>
+      </form>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <p class="unsubscribe">
+        <button id="unsubscribe" type="button">Unsubscribe this browser</button>
+      </p>
+    </div>
+  </main>
+
+  <script src="/main.js"></script>
+</body>
+</html>
